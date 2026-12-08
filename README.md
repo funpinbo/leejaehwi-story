@@ -28,6 +28,17 @@
 
 ---
 
+## 직접 만들어 배포한 서비스
+
+공부하거나 필요해서 만든 것을 다른 사람도 쓸 수 있게 배포해 운영하고 있습니다.
+
+| 서비스 | 주소 | 무엇을 하나 | 상태 |
+|---|---|---|---|
+| 방송 도우미 스튜디오 | [flowerdanya.site](https://flowerdanya.site/) | 치지직 방송을 돕는 Windows 프로그램과 배포 사이트. 채팅·후원 노래 신청 자동 재생, 엑셀 노래책, 합방 화면, 룰렛·퀴즈·투표, OBS 화면 연결을 지원합니다. 사이트에서 다운로드 키로 내려받고 버전 기록을 공개하며, 프로그램은 켤 때 새 버전으로 자동 업데이트되고 새 버전이 실행되지 않으면 이전 버전으로 되돌아갑니다. | 배포 중 (v1.0.0 2026.11.26 → v2.7.3 2026.12.02) |
+| mini SageMaker (AWS MLA 실습) | [saga.nolreogaja.site](https://saga.nolreogaja.site/account) | AWS MLA 자격증을 비용 걱정 없이 실습하려고 만든 SageMaker 실습 환경. 시험 지도, 시나리오 따라하기, 문제 풀기, 개념 랩, 용어집과 로컬 KANANA 8B AI 튜터(오답노트 연동)가 있고, IAM·KMS·Kinesis·Glue·Athena·Data Wrangler·Feature Store·Training·Clarify 등의 동작을 작게 옮겨 두었습니다. 소개 글: [AWS-MLA 프로그램](https://blog.jimmy-home.com/@jaehwi/aws-mla-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%A8) | 보안 보완 중이라 접속·가입을 막아 둠. 이후 MLA를 공부하는 사람에게 공개 예정 |
+
+---
+
 ## 지금 공부하고 있는 것
 
 실무에서 생긴 질문을 블로그에 글로 풀어 쓰며 공부하고 있습니다. → **[blog.jimmy-home.com/?user=jaehwi](https://blog.jimmy-home.com/?user=jaehwi)** · 정리: [00. 공부 기록](./00_공부_기록)
