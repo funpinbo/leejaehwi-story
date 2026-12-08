@@ -10,6 +10,32 @@
 | 00 | [데이터 형식](https://blog.jimmy-home.com/@jaehwi/mla-02) | Parquet, ORC, Avro, CSV / JSON, RecordIO-protobuf, File / Pipe / Fast File mode | 완료 |
 | 01 | [저장소 (1)](https://blog.jimmy-home.com/@jaehwi/mla-03) | S3, S3 Glacier, EBS, EFS | 완료 |
 | 01 | [저장소 (2)](https://blog.jimmy-home.com/@jaehwi/mla-04) | FSx, RDS, DynamoDB, Storage Gateway, DataSync | 작성 중 |
+| — | [AWS-MLA 프로그램](https://blog.jimmy-home.com/@jaehwi/aws-mla-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%A8) | 비용 걱정 없이 실습하려고 만든 mini SageMaker 소개 | 완료 |
+
+## 모의고사 오답 풀이
+
+AI로 만든 문제를 풀고, 틀린 문제를 중심으로 조건과 탈락 이유를 적었습니다.
+
+| 회차 | 정답률 | 주로 다룬 조건 |
+|---|---|---|
+| [01](https://blog.jimmy-home.com/@jaehwi/aws-mla-01) | 20/40 | 일부 컬럼만 조회 · Athena 비용 최소 → Parquet / ORC, 파티셔닝 |
+| [02](https://blog.jimmy-home.com/@jaehwi/aws-mla-%ED%85%8C%EC%8A%A4%ED%8A%B8-02) | 25/40 | 라벨 없는 계정 · IP 이상 로그인 탐지에 맞는 내장 알고리즘 |
+| [03](https://blog.jimmy-home.com/@jaehwi/aws-mla-%ED%85%8C%EC%8A%A4%ED%8A%B8-03) | 9/20 | Kinesis 샤드 수 계산 (쓰기 · 읽기 처리량, 소비자 수) |
+| [04](https://blog.jimmy-home.com/@jaehwi/aws-mla-%ED%85%8C%EC%8A%A4%ED%8A%B8-04) | 6/20 | 400TB를 3주 안에 옮기기 — 회선 대역폭 계산과 전송 방법 비교 |
+| [05](https://blog.jimmy-home.com/@jaehwi/aws-mla-%ED%85%8C%EC%8A%A4%ED%8A%B8-05) | 13/20 | 결측이 많은 변수 처리 — 행 삭제 · 평균 · 학습 데이터 중앙값 비교, 정보 누수 |
+| [06](https://blog.jimmy-home.com/@jaehwi/aws-mla-%ED%85%8C%EC%8A%A4%ED%8A%B8-06) | 14/20 | NFS 20TB를 기존 Direct Connect로 3일 안에 — 대역폭 계산, 암호화 · 무결성 검증 |
+| [07](https://blog.jimmy-home.com/@jaehwi/aws-mla-%ED%85%8C%EC%8A%A4%ED%8A%B8-07) | 12/20 | target leakage, Feature Correlation과 Multicollinearity 구분 |
+| [07-2](https://blog.jimmy-home.com/@jaehwi/aws-mla-%ED%85%8C%EC%8A%A4%ED%8A%B8-07-2) | 15/20 | Data Wrangler 데이터 균형(SMOTE), EventBridge로 자동 배포 |
+| [08](https://blog.jimmy-home.com/@jaehwi/aws-mla-%ED%85%8C%EC%8A%A4%ED%8A%B8-08) | 11/20 | Batch Transform의 InputFilter · JoinSource · OutputFilter, 최소 용량 0 오토스케일링 |
+
+## 실습 프로그램 — mini SageMaker
+
+실제 AWS에서 이것저것 돌려 보기에는 비용이 부담돼서, 시험 범위를 직접 실습할 수 있는 환경을 만들었습니다. 주소: [saga.nolreogaja.site](https://saga.nolreogaja.site/account)
+
+- 시험 지도, 시나리오 따라하기, 문제 풀기, 개념 랩(계산기 포함), 용어집.
+- 로컬 KANANA 8B로 띄운 AI 튜터. AWS 문서와 시험 내용을 넣었고, 오답노트와 연동해 틀린 개념을 이어서 설명합니다.
+- IAM · CloudTrail · KMS · Secrets Manager · Macie, Kinesis · Firehose · Glue · Athena, DataBrew · Data Wrangler · Feature Store · Ground Truth, Training · Clarify, CloudWatch 등의 동작을 작게 옮겨 두었습니다.
+- 보안을 보완하는 중이라 지금은 접속 · 가입을 막아 두었고, 이후 MLA를 공부하는 사람에게 공개할 예정입니다.
 
 ## 정리한 핵심
 

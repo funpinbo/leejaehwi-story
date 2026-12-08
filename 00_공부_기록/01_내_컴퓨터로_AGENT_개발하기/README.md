@@ -11,8 +11,8 @@
 |---|---|---|---|
 | 1 | LLM 기본 원리, 모델 고르기, 하드웨어, 서빙 | PagedAttention | 작성 완료 |
 | 2 | Agent 개념, 개발 프레임워크, LangGraph 기본 구조 | CoALA | 작성 완료 |
-| 3 | Single Agent, Workflow 패턴, Multi-Agent, Graph 기반 Agent | Reflexion | 작성 중 · [예시 코드](https://github.com/funpinbo/local-agent_example1) |
-| 4 | 통신(HTTP · SSE · WebSocket), Tool Calling, MCP, Agent Skill, A2A | SWE-agent | 예정 |
+| 3 | Single Agent, Workflow 패턴, Multi-Agent, Graph 기반 Agent | Reflexion | 작성 완료 · [예시 코드](https://github.com/funpinbo/local-agent_example1) |
+| 4 | 통신(HTTP · SSE · WebSocket), Tool Calling, MCP, Agent Skill, A2A | SWE-agent | 작성 완료 · [예시 코드](https://github.com/funpinbo/local-agent_example2) |
 | 5 | DB(관계형 · 벡터 · 그래프), 전처리 · 청킹, 검색과 RAG, Knowledge Graph | MemGPT, GraphRAG | 예정 |
 | 6 | Agent 시스템 기획과 아키텍처 (Agent / Backend 분리, Control · Execution Plane, 분산 상태) | | 예정 |
 | 7 | 심화: Human-in-the-loop, 실행 예산, 실패 복구, 장기 실행, 평가 루프 | | 예정 |
@@ -79,6 +79,47 @@
 - **같은 모델의 자기 점검은 같은 오해를 반복한다.** 쓸 때 잘못 읽은 부분을 검토할 때도 그대로 넘어갔다. 다른 근거와 맞춰 볼 수 있어야 한다.
 - 이 한계에서 다음 글이 시작된다: 볼 수 있는 자료를 사내 문서까지 넓히고, 일의 순서는 코드가 정하는 **Workflow 패턴**으로.
 
+### [3(2) — Agent Workflow 패턴](https://blog.jimmy-home.com/@jaehwi/local-agent-3-2)
+
+메모 한 장 대신 가상 회사 "놀러가자"의 사내 문서 6개를 검색해, 문장마다 `[03_oom#2]` 같은 인용을 단 기술 보고서를 쓰게 했습니다. RAG 도구만 붙인 Single Agent에서 시작해 Prompt Chaining, Routing, Parallelization, Orchestrator–Worker, Evaluator–Optimizer 순으로 다시 만들었습니다.
+
+- **다음 행동을 코드가 정하자 1장의 저장 실패는 사라졌다.** 저장이 LLM의 행동 공간 밖으로 나가니 저장을 잊거나 저장했다고 잘못 답할 자리가 없어졌다.
+- **대신 문제는 내용에서 나왔다.** 검색어 자리에 파일 이름을 넣고, 지적을 받고도 인용을 섹션 끝에 모아 붙이고, 평가자는 원문에 있는 내용을 없다고 거절했다.
+- **코드가 확인할 수 있는 것은 모양까지다.** 인용 형식은 코드로 막을 수 있지만, 내용이 맞는지는 다시 같은 8B 모델에게 돌아갔다.
+- **코드가 길을 정하면 미리 생각한 경우만 처리한다.** 되묻는 단계, 섹션을 걸러 내는 단계를 계속 덧붙여야 해서 그래프가 커진다.
+
+### [3(3) — Multi-Agent와 Graph Agent](https://blog.jimmy-home.com/@jaehwi/local-agent-3-3)
+
+그룹웨어 API로 메일 · 일정 · 결재 기록을 읽어 월간 보고를 쓰고, 마지막에 결재까지 올리는 Agent로 넓혔습니다.
+
+| 설계 | 실제로 일어난 일 |
+|---|---|
+| 도구 12개를 붙인 Single Agent | 인자를 헷갈리고 사용자에게 되묻고 끝남 |
+| Supervisor / Worker, Handoff, Hierarchical | 자기 도구 2~3개만 가진 Agent는 제 몫을 했지만, 차례를 LLM이 정하자 수집을 건너뛰거나 같은 일을 되풀이 |
+| Sequential / Parallel, 상태 · 결과 공유 | 차례를 코드가 정하자 안정. 대화를 통째로 넘기면 헷갈리고, 결과만 넘기면 엇갈린 번호가 끝까지 번짐 |
+| Graph Agent (DAG · Cyclic, Dynamic Routing, Planner–Executor, Human-in-the-loop) | 처음으로 모든 실행이 같은 길로 끝까지 감. 매번 1분 안팎, 결재는 사람 승인 뒤에만. 내용 검토는 여전히 모양까지만 |
+
+**3편을 정리하며** — 설계를 바꿀 때마다 바꾼 것은 결국 "판단을 어디에 두느냐"였습니다.
+
+- 판단이 필요 없는 일은 LLM에게 맡기지 않는다.
+- LLM이 판단하는 자리마다 보는 것과 할 수 있는 것을 좁혀 준다. 무엇을 넘길지는 State에 모양을 정해 둔다.
+- 확인은 한 곳에 몰지 않고 나눈다. 모양은 코드가 가드레일로 막고, 뜻을 읽어야 하는 검토는 LLM에 맡기되 그대로 믿지 않는다.
+
+### [4(1) — 통신과 Tool](https://blog.jimmy-home.com/@jaehwi/local-agent-4-1)
+
+3편의 보고서 Agent를 그룹웨어 화면에 붙은 **업무 비서 서비스**로 키웠습니다. 그룹웨어 · 비서 · MCP 서버로 나눈 아키텍처에서 시작합니다.
+
+- **통신**: HTTP / HTTPS, REST API / JSON-RPC, SSE / WebSocket, Agent 쪽에서 새로 나온 약속들.
+- **Tool**: Function Schema, 도구를 부를지 정하는 순간, Tool Execution · Registry, Permission / Validation, Timeout / Error Handling, 여러 단계 실행, 대화 이어가기. chat template을 직접 렌더링해 모델이 본 글자와 쓴 글자를 그대로 열어 봤습니다.
+- **정리**: 프롬프트 구성, 호출 실행, 실행해도 되는지 묻기, 멈출 시점, 단계 진행, 실행 기록을 모델에게서 코드로 옮겼다. 대신 모델이 읽어야 하는 설명은 계속 늘었고, 컨텍스트 윈도우가 담을 수 있는 양과 그 안의 규칙을 매번 따를 수 있는지는 따로 봐야 한다.
+
+### [4(2) — MCP, Agent Skill, A2A](https://blog.jimmy-home.com/@jaehwi/local-agent-4-2)
+
+- **MCP**: 그룹웨어의 메일 · 결재 도구를 MCP 서버로 꺼내 다른 Agent도 쓰게 하고, Notion 같은 다른 서비스도 같은 방법으로 붙였습니다. 누가 누구 대신 부르는지(서비스 키 + 사용자 위임), 서버가 준 도구 중 무엇을 보여 줄지, 쓰기 전에 무엇을 확인할지는 MCP를 붙인 뒤에도 Host가 정해야 했습니다.
+- **Agent Skill**: 월간 보고를 쓰는 절차를 필요할 때만 읽게 했습니다. 프롬프트와 도구 목록은 줄었지만, 이번 모델은 순서를 읽은 뒤 실제로 조회하는 데서 막혔습니다. 절차를 글로 알려 주는 것과 코드로 실행하는 것 사이에 모델이 판단해야 하는 자리가 남습니다.
+- **A2A**: 다른 Agent에게 일을 맡길 때 상대를 확인하는 법, 오래 이어지는 부탁, MCP와 함께 쓰는 모습.
+- **정리**: 도구 설명도 모델의 입력이고, 실행 결과와 오류도 다음 행동을 정하는 정보다. 결재 목록에 사유가 없거나, 사람 아이디만 있거나, 허용된 폴더를 알려 주지 않으면 모델은 그 자리에서 막혔다.
+
 ## 예시 코드 — [local-agent_example1](https://github.com/funpinbo/local-agent_example1)
 
 3편 전체(1~4장)의 실습 코드입니다. 보고서 Agent 하나를 장마다 다른 설계 방식으로 다시 만들고, 글에 실린 그래프 코드는 이 저장소에서 그대로 가져왔습니다. 실습 데이터(가상 회사 "놀러가자"의 메모 · 사내 문서 · 그룹웨어 기록)의 이름과 수치는 모두 지어낸 것입니다.
@@ -111,10 +152,22 @@
 - **실행 과정을 눈으로 볼 수 있게 만든다.** "LLM이 어디서 무엇을 판단했고 어디서 어긋났는지"를 보여 주는 것이 글의 핵심이라, 실행 로그와 실습 화면을 Agent 코드만큼 공들였다.
 - **같은 실습을 로컬 · 원격 두 방식으로 돌릴 수 있다.** 기본은 MSDF 엔진이 Agent 프로세스 안에서 잠깐 돌고(`MSDF_MODE=local`), 원격 모드에서는 엔진과 서비스 프로세스를 따로 띄워 웹 UI에서 어떤 단계가 실행되고 캐시로 건너뛰어졌는지 확인한다.
 
+## 예시 코드 — [local-agent_example2](https://github.com/funpinbo/local-agent_example2)
+
+4편의 실습 코드입니다. 3편의 보고서 Agent를 그룹웨어에 붙은 업무 비서로 키웠고, 모델은 KANANA 1.5 8B Instruct를 직접 Q8_0으로 양자화해 Ollama로 돌립니다(RTX 5060 Ti 16GB).
+
+| 구성 | 만든 것 |
+|---|---|
+| 그룹웨어 (:8100) | 메일 · 일정 · 결재 REST API와 웹 화면, 변경 이벤트 |
+| 업무 비서 (:8200) | 그룹웨어 화면 옆 비서 패널. POST + SSE, 장별 도구 구성 전환 |
+| Tool Calling 층 | 원본 chat template을 직접 렌더링해 Ollama raw 모드로 보내고, 모델이 본 글자와 쓴 글자를 그대로 기록. 파서와 실행 루프, 쓰기 도구는 사람 승인 |
+| MCP | time · filesystem · Notion 서버를 stdio로 연결, 그룹웨어 MCP 서버(:8301, Streamable HTTP, 서비스 키 + 사용자 위임)를 직접 구현 |
+| Skills | 절차서(SKILL.md)를 필요할 때만 불러오고, 불러오면 도구를 그 일에 필요한 것만 남김 |
+| 실행 기록 | PostgreSQL에 프롬프트 · 출력 · 도구 호출 · MCP 메시지 저장 |
+
 ## 다음
 
-- 3(2): Workflow 패턴 — Single Agent에 문서 검색 도구만 붙였을 때의 문제부터 시작해, 일의 순서를 코드가 정하는 패턴들로 넘어갑니다.
-- 이어서 Multi-Agent(3장), Graph 기반 Agent(4장). 예시 코드는 이미 저장소에 있습니다.
+- 5편: DB(관계형 · 벡터 · 그래프), 전처리 · 청킹, 검색과 RAG, Knowledge Graph.
 
 ---
 

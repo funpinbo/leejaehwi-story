@@ -24,7 +24,7 @@
 | 07 | [ECSS 규격 그래프DB 파이프라인](./07_ECSS규격_그래프DB_파이프라인) | 2026.07~ · 단독 | Atomic Block, 스키마 진화, Graph RAG | 388 Block 추출, 641 canonical record |
 | 08 | [사내 프롬프트 엔지니어링 교육](./08_사내_프롬프트엔지니어링_교육) | 2026 · 단독 기획·발표 | CoT, ReAct, MCP, Skill | 전 직원 대상 세미나 진행 |
 | 09 | [PAD 에이전트 플랫폼](./09_PAD_에이전트_플랫폼) | 2026.09~ · 1인 개발 (AI 코딩 에이전트 협업) | 결정적 단계 파이프라인, Outbox·Fencing, Artifact Resolver, GitOps | 단일 에이전트 → 다중 서비스 운영 플랫폼으로 확장 |
-| 10 | [MSDF 데이터 중심 서비스 연결 프레임워크](./10_MSDF_데이터중심_서비스연결_프레임워크) | 2026.11~ · 개인 오픈소스 (AI 코딩 에이전트 협업) | 데이터 중심 DAG, 결정적 ID 캐시, ast 정적 분석, IAM, Vue Flow | [오픈소스 공개](https://github.com/funpinbo/MSDF) 0.1 → 0.2, 테스트 139개 |
+| 10 | [MSDF 데이터 중심 서비스 연결 프레임워크](./10_MSDF_데이터중심_서비스연결_프레임워크) | 2026.11~ · 개인 오픈소스 (AI 코딩 에이전트 협업) | 데이터 중심 DAG, 결정적 ID 캐시, ast 정적 분석, IAM, Vue Flow | [오픈소스 공개](https://github.com/funpinbo/MSDF) 0.1 → 0.6.0 (구독, 슬롯 타입 검사, 처리량 개선) |
 
 ---
 
@@ -45,9 +45,10 @@
 
 | 주제 | 내용 | 진행 |
 |---|---|---|
-| [내 컴퓨터로 AGENT 개발하기](./00_공부_기록/01_내_컴퓨터로_AGENT_개발하기) | LLM 원리 → 하드웨어 · 서빙 → Agent · LangGraph → RAG · MCP → 시스템 설계까지 7편 연재 | 1편 완료, 2편 작성 중 |
-| [논문 리뷰](./00_공부_기록/02_논문_리뷰) | 연재의 각 편에 필요한 논문을 풀어 읽기 | PagedAttention(vLLM) 3편 완료, CoALA 작성 중 |
-| [AWS MLA](./00_공부_기록/03_AWS_MLA) | 로컬에서 하던 LLM 파이프라인을 클라우드에서는 어떻게 하는지. 2026.12.23 시험 목표 | 데이터 형식, 저장소 |
+| [내 컴퓨터로 AGENT 개발하기](./00_공부_기록/01_내_컴퓨터로_AGENT_개발하기) | LLM 원리 → 하드웨어 · 서빙 → Agent · LangGraph → RAG · MCP → 시스템 설계까지 7편 연재 | 1~4편 완료, 5편 예정 · 예시 코드 [3편](https://github.com/funpinbo/local-agent_example1) · [4편](https://github.com/funpinbo/local-agent_example2) |
+| [논문 리뷰](./00_공부_기록/02_논문_리뷰) | 연재의 각 편에 필요한 논문을 풀어 읽기 | PagedAttention(vLLM) 3편 · CoALA 3편 · Reflexion 2편 완료 |
+| [AWS MLA](./00_공부_기록/03_AWS_MLA) | 로컬에서 하던 LLM 파이프라인을 클라우드에서는 어떻게 하는지. 2026.12.23 시험 목표 | 정리 글 4편, 모의고사 오답 풀이 9회, 실습용 [mini SageMaker](https://saga.nolreogaja.site/account) 제작 |
+| [메이플 BI 만들기](https://blog.jimmy-home.com/@jaehwi/series/%EB%A9%94%EC%9D%B4%ED%94%8C-bi-%EB%A7%8C%EB%93%A4%EA%B8%B0) | 팀 사이드 프로젝트에서 데이터 분석 · BI Agent 담당. 경매장 데이터(BigQuery)로 EDA와 예측 모델 선정 | 1편 (EDA · 예측 모델 선정) |
 
 ---
 

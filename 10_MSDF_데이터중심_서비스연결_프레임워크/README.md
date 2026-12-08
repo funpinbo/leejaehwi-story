@@ -5,7 +5,7 @@
 
 | 항목 | 내용 |
 |---|---|
-| 기간 | 2026.11 ~ 진행 중 (0.1.0 → 0.2.0 공개) |
+| 기간 | 2026.11 ~ 진행 중 (0.1.0 → 0.6.0 공개) |
 | 형태 | 개인 오픈소스 · 1인 개발 (AI 코딩 에이전트 협업) |
 | 저장소 | [funpinbo/MSDF](https://github.com/funpinbo/MSDF) · MIT |
 | 주요 기술 | Python 3.11+, FastAPI, SQLite(WAL), Pydantic v2, ast 정적 분석, Vue 3 + Vue Flow, SSE |

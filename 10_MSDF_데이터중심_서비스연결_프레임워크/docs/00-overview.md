@@ -6,7 +6,7 @@
 | 항목 | 내용 |
 |---|---|
 | 기간 · 형태 | 2026.11 ~ 진행 중 · **1인 개발** (설계 · 판단 · 검증은 직접, 구현은 AI 코딩 에이전트와 협업) |
-| 공개 | [github.com/funpinbo/MSDF](https://github.com/funpinbo/MSDF) · MIT · 0.2.0 |
+| 공개 | [github.com/funpinbo/MSDF](https://github.com/funpinbo/MSDF) · MIT · 0.6.0 |
 | 기술 | Python, FastAPI, SQLite(WAL, 단일 작성자 스레드), Pydantic v2, ast, Vue 3 · Vue Flow, SSE |
 
 ## 1. 배경 — 왜 만들었나
@@ -38,6 +38,8 @@ MSDF는 이 짐을 덜어 **기능들이 서로를 모르는 채로 데이터 �
 - **0.1.0 공개**: 엔진(`msdf up`) + 서비스 프로세스, Planner와 캐시, IAM, 삭제 · 보관(hot/cold), 웹 UI(실시간 맵 · n8n 스타일 DAG 편집기 · 로그)
 - **0.2.0 공개**: 함수 없는 서비스 선언, 도우미 코드까지 반영하는 버전, 엔진 토큰, 실행 취소, IAM 편집 화면, SSE 실시간 갱신, DB 자동 변환, `msdf init/status/runs/cancel`
 - 테스트 **118 → 139개**, 여러 프로세스를 실제로 띄우는 분산 테스트 포함 · ruff · mypy strict 통과
+- **0.3 ~ 0.6 (2026.11.13)**: 파이썬 버전과 무관한 Action 버전, CI 다섯 job과 철학 · 호환성 가드 테스트(0.3) → 결과가 기대는 원본이 바뀌면 다시 계산해 보내는 구독 `subscribe`와 `cancel`(0.4) → 실행 전 슬롯 타입 검사, 오래 비어 있는 구독 정리(0.5) → 단계 사이 약 40ms 지연(Nagle) 제거로 3단계 요청 약 156ms → 27ms(0.5.1) → 큐 전체를 읽지 않는 단계 선택으로 처리량 약 30 → 38 runs/s, 실행 기록 보관 기간(0.6)
+- 「내 컴퓨터로 AGENT 개발하기」 예시 코드([local-agent_example1](https://github.com/funpinbo/local-agent_example1))의 데이터 계층으로 0.6.0을 직접 사용
 - LLM 없이 샘플 데이터로 도는 **챗봇 예시**(검색 → 임베딩 → 가공 → 챗봇), 한국어 · 영어 문서
 
 ## 4. 회고
